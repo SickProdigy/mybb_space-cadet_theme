@@ -72,10 +72,35 @@ jobs:
             exit 1
           fi
 
-          printf '%s\n\n%s\n' \
-            "Space Cadet $RELEASE_TAG for MyBB 1.8.41." \
-            "Package includes the importable theme XML, Space Cadet image/font assets, README, and license." \
-            > release-notes.md
+      - name: Write release notes
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          changes=""
+          if [[ -f CHANGELOG.md ]]; then
+            changes="$(awk -v version="${RELEASE_TAG#v}" '
+              $1 == "#" || $1 == "##" {
+                if (matched) exit
+                if ($1 == "##" && ($2 == version || $2 == "v" version)) matched = 1
+                next
+              }
+              matched { print }
+            ' CHANGELOG.md)"
+          fi
+
+          {
+            printf '%s\n' "Space Cadet $RELEASE_TAG for MyBB 1.8.41."
+            if [[ "$changes" =~ [^[:space:]] ]]; then
+              printf '\n## What changed\n%s\n' "$changes"
+            else
+              printf '\n'
+              gh api --method POST "repos/$GITHUB_REPOSITORY/releases/generate-notes" \
+                -f tag_name="$RELEASE_TAG" --jq .body
+            fi
+            printf '\n## Installation\n\n%s\n' "Extract the ZIP and follow the installation steps in README.md."
+          } > release-notes.md
 
       - name: Create GitHub release or replace its archive
         env:

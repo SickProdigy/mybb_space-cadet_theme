@@ -69,7 +69,7 @@ Project metadata lives in `theme.json`:
 - `mybb_version` is MyBB's compatibility code. Keep it at `1841` while targeting MyBB 1.8.41.
 - `name` and `output` control the generated theme name and filename.
 
-Record release changes in `CHANGELOG.md` and rebuild the XML after changing version metadata. Include the generated XML alongside its source overrides when committing theme changes.
+Record release changes under the matching version in `CHANGELOG.md`. The tag workflow copies that section into the GitHub release description and uses GitHub-generated notes when the section is missing. Rebuild the XML after changing version metadata. Include the generated XML alongside its source overrides when committing theme changes.
 
 ## Issues
 
