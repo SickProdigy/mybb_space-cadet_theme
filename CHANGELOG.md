@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.0.12 - 2026-12-24
+
+- Let the language and theme selectors wrap on narrow screens so Board Statistics text and its collapse button stay visible (#74).
+
+## 1.0.11 - 2026-11-24
+
+- Add optional mergeable English Help phrases for profile, login, posting, and reply controls, with safe installation and upgrade guidance.
+
+## 1.0.10 - 2026-11-24
+
+- Explain Standard search word operators beside the keyword field without changing submitted queries or search scope.
+
+## 1.0.9 - 2026-11-24
+
+- Hide Share controls for unsaved previews without reading an unavailable post permalink; derive published-post links from MyBB's native post-number link in both layouts, including newly loaded replies.
+
+## 1.0.8 - 2026-11-13
+
+- Restored permission-controlled Warn and Purge Spammer links in the opening post's Moderate menu alongside thread moderation tools.
+
 ## 1.0.7 - 2026-10-24
 
 - Made Search author autocomplete follow the Match exact username checkbox, while unchecked searches retain a plain partial-match text field.

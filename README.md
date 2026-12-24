@@ -76,3 +76,9 @@ The MyBB-derived baseline and bundled third-party components remain under their 
 
 See [portfolio screenshot guidance](docs/portfolio-screenshots.md) for the useful
 views to capture, image locations, manifest labels and weekly import workflow.
+
+## Optional Help text
+
+See [language override guidance](extras/language-overrides/README.md) for editable
+English Help text that follows Space Cadet controls. Merge it manually into your
+existing custom language phrases; it is separate from the theme XML.
